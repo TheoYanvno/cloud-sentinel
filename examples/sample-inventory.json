@@ -1,0 +1,27 @@
+{
+ "account": "********0042",
+ "collected": "2026-12-21T15:00:00+00:00",
+ "regions": ["us-east-1"],
+ "s3": [
+  {"name": "acme-test-public-assets", "publicAccessBlock": {}, "policyIsPublic": true, "aclIsPublic": false, "encrypted": false, "versioning": "Off"},
+  {"name": "acme-test-logs", "publicAccessBlock": {"BlockPublicAcls": true, "IgnorePublicAcls": true, "BlockPublicPolicy": true, "RestrictPublicBuckets": true}, "policyIsPublic": false, "aclIsPublic": false, "encrypted": true, "versioning": "Enabled"},
+  {"name": "acme-test-backups", "publicAccessBlock": {"BlockPublicAcls": true, "IgnorePublicAcls": true, "BlockPublicPolicy": false, "RestrictPublicBuckets": false}, "policyIsPublic": false, "aclIsPublic": false, "encrypted": true, "versioning": "Suspended"}
+ ],
+ "securityGroups": [
+  {"id": "sg-0a1b2c3d", "name": "web", "region": "us-east-1", "vpc": "vpc-1", "inbound": [{"protocol": "tcp", "from": 443, "to": 443, "cidrs": ["0.0.0.0/0"]}, {"protocol": "tcp", "from": 22, "to": 22, "cidrs": ["0.0.0.0/0"]}]},
+  {"id": "sg-0e4f5a6b", "name": "debug-wide-open", "region": "us-east-1", "vpc": "vpc-1", "inbound": [{"protocol": "-1", "from": null, "to": null, "cidrs": ["0.0.0.0/0"]}]},
+  {"id": "sg-0c7d8e9f", "name": "db", "region": "us-east-1", "vpc": "vpc-1", "inbound": [{"protocol": "tcp", "from": 5432, "to": 5432, "cidrs": ["10.0.0.0/16"]}]}
+ ],
+ "volumes": [{"id": "vol-01", "region": "us-east-1", "encrypted": false, "state": "in-use"}, {"id": "vol-02", "region": "us-east-1", "encrypted": true, "state": "in-use"}],
+ "databases": [{"id": "test-postgres", "region": "us-east-1", "encrypted": false, "public": true, "engine": "postgres"}],
+ "iam": {
+  "rootMfa": false, "rootAccessKeys": false, "passwordPolicy": null,
+  "users": [
+   {"name": "alice", "created": "2025-01-10T00:00:00+00:00", "passwordLastUsed": "2026-12-01T00:00:00+00:00", "mfa": true, "keys": []},
+   {"name": "ci-deployer", "created": "2025-03-01T00:00:00+00:00", "passwordLastUsed": null, "mfa": false, "keys": [{"id": "7Q2X", "status": "Active", "created": "2025-03-01T00:00:00+00:00", "lastUsed": "2025-06-01T00:00:00+00:00"}]},
+   {"name": "bob", "created": "2025-05-05T00:00:00+00:00", "passwordLastUsed": "2026-12-18T00:00:00+00:00", "mfa": false, "keys": [{"id": "M4KD", "status": "Active", "created": "2026-01-15T00:00:00+00:00", "lastUsed": "2026-12-19T00:00:00+00:00"}]}
+  ],
+  "policies": [{"name": "TempAdminForTesting", "arn": "arn:aws:iam::000000000042:policy/TempAdminForTesting", "document": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*"}]}}]
+ },
+ "cloudtrail": [{"name": "us-east-1-only", "multiRegion": false, "logValidation": true}]
+}
