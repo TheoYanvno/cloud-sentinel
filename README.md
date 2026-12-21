@@ -2,7 +2,7 @@
 
 A cloud security posture scanner: read-only checks of a test AWS account for public storage, open security groups, missing encryption, risky IAM settings and missing audit logs, with the evidence and the fix for each finding, and a history of when each one was found and resolved.
 
-## What it does
+## Features
 
 - **Read-only by design.** The collector makes only List, Get and Describe calls, with credentials for a dedicated test account. `python -m cloudsentinel policy` prints the least-privilege IAM policy to give it (or use AWS's SecurityAudit policy). Access key IDs are shortened to their last four characters and the account number is masked.
 - **Collect once, check anywhere.** `collect` saves the account's settings as an inventory (JSON); the rules run on the inventory, so a scan can be repeated, tested and shared without access to the account.
@@ -19,9 +19,9 @@ A cloud security posture scanner: read-only checks of a test AWS account for pub
 - **Tracking.** Every scan is saved in a SQLite file: new findings open, ones seen again are updated, and ones that disappear are marked resolved, with first-seen, last-seen and resolved dates. Export everything as CSV or JSON.
 - **A React dashboard** (`python -m cloudsentinel serve`, on this computer only): open findings by severity, filter by service, each finding's evidence, why it matters and how to fix it, what's been resolved, and every scan.
 
-## Run it (Windows, macOS or Linux)
+## Run it
 
-Python 3.10 or newer. Scanning and the dashboard need nothing else; collecting from AWS needs `pip install boto3`.
+Works on Windows, macOS and Linux with Python 3.10 or newer. Scanning and the dashboard need nothing else; collecting from AWS needs `pip install boto3`.
 
 ```
 python -m cloudsentinel demo                      # scan the sample account into demo.db
@@ -35,15 +35,9 @@ python -m cloudsentinel export --format csv > findings.csv
 
 Tests: `python -m unittest discover tests`. To rebuild the dashboard: `npm install` then `npm run build`.
 
-## What's next
-
-- More services (KMS key rotation, Lambda, EKS) and more regions at once
-- Azure and Google Cloud collectors feeding the same rules
-- Suppressions with a reason and an expiry date
-
 ## Built with
 
-Python, boto3 and AWS APIs (read-only), SQLite, React and esbuild. The plan's FastAPI, PostgreSQL and Docker were set aside to keep it small and dependency-free; the standard library's web server serves the dashboard locally.
+Python, boto3 and AWS APIs (read-only), SQLite, React, esbuild
 
 ## Responsible use
 
